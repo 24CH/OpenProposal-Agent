@@ -1,0 +1,76 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual env
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+web/frontend/dist/
+
+# Chroma
+proposal_review_agent/rag/chroma_db/
+
+# Uploads
+uploads/*.docx
+uploads/*.pdf
+uploads/*_report.md
+!uploads/.gitkeep
+
+# Output
+output/*.md
+output/*.json
+!output/.gitkeep
+
+# Skills lock
+skills-lock.json
+
+# Testing
+.pytest_cache/
+
+# Claude Code / agent tooling (内部工具配置，不公开)
+.claude/
+.agents/
+.superpowers/
+docs/superpowers/
+
+# Generated reports (project-specific)
+output/审核报告_*
+output/审核结果_*
+output/yolo_report/
+
+# 学生论文/开题报告（禁止公开）
+本科毕业论文（设计）开题报告_*.docx
+本科毕业论文（设计）开题报告_*.pdf
+基于GraphRAG*.docx
+*YOLO*.pdf
+*PCB*.pdf
+
+# 临时文件 / 压缩包
+*.rar
+results_better.csv
+PPT提纲.md
+output/__pycache__/
+

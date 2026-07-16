@@ -1,0 +1,89 @@
+/* OpenProposal-Agent — 精装学术风 (Premium Academic) */
+/* Noto Serif SC 通过 index.html <link> 异步加载，避免 CSS @import 渲染阻塞 */
+
+/* 全局 reset — 排除 Ant Design 组件，避免破坏其内部间距 */
+html, body, #root { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #faf9f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* ── 排版 ── */
+.serif-title { font-family: 'Noto Serif SC', serif !important; }
+
+/* ── 卡片悬浮 ── */
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08) !important;
+}
+
+/* ── 统计卡片 ── */
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  border: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+}
+.stat-card:hover {
+  border-color: #ede4d3;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* ── 纸质卡片（仿古籍底色） ── */
+.paper-card {
+  background: #fff;
+  border: 1px solid #e8e0d5;
+  border-radius: 10px;
+}
+
+/* ── 彩色分隔条 ── */
+.rainbow-bar {
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb, #059669, #b8860b, #7c3aed, #0891b2, #be185d);
+}
+
+/* ── 分数数字 ── */
+.score-number {
+  font-variant-numeric: tabular-nums;
+  font-family: 'Noto Serif SC', -apple-system, serif;
+}
+
+/* ── 脉冲动画 ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.pulse-dot { animation: pulse 1.5s infinite; }
+
+/* ── 入场动画 ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.5s ease-out; }
+
+/* ── 无障碍 ── */
+*:focus-visible { outline: 2px solid #b8860b; outline-offset: 2px; border-radius: 4px; }
+button, .ant-btn, .ant-upload, [role="button"] { touch-action: manipulation; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── Ant Design 微调 ── */
+.ant-menu-item-selected { background: rgba(184,134,11,0.12) !important; }
+.ant-menu-item-selected .anticon { color: #d4a853 !important; }
+.ant-collapse-header { font-weight: 600 !important; }
+.ant-tag { border-radius: 6px !important; }
